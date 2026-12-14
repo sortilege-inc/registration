@@ -1493,3 +1493,25 @@ body.has-qr { overflow: hidden; }
   }
   .qrsheet__code { width: 100%; }
 }
+
+/* ---------- Wide screens: the games spread out ----------
+   From 64rem the sheet widens so the game tiles fill as many columns as fit,
+   wrapping into rows (the calendar view gets the width too). Everything else
+   keeps the 44rem reading column it had: each full-width block pads itself
+   in to it. --col is that padding; its 50% is half of the block's containing
+   block, which for every block listed here is the full sheet. Same pattern as
+   vote.sortilege.online. */
+@media (min-width: 64rem) {
+  .sheet { max-width: 92rem; }
+
+  .hero__art, .hero__body, .intro, .wizard__progress, .wizard__nav,
+  .sec, .submit-bar, .done__head, .foot {
+    --col: max(2.5rem, calc(50% - 22rem + 2.5rem));
+    padding-left: var(--col);
+    padding-right: var(--col);
+  }
+
+  .sec--chooser { padding-left: 2.5rem; padding-right: 2.5rem; }
+
+  .tarots { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1.1rem; }
+}
