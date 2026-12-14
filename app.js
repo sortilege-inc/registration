@@ -279,8 +279,8 @@ function showChooser() {
     const played = archive(events).filter(([, ev]) => matches(ev));
     pastList.textContent = '';
     for (const [key, ev] of played) pastList.append(tile(key, ev));
-    showPast(played.length);
     pastSection.hidden = played.length === 0;
+    showPast(played.length);
 
     empty.hidden = shown.length > 0;
     if (calendarOpen) calendar.render();
@@ -289,18 +289,35 @@ function showChooser() {
   // How many of the archive strip are on show. Three is the roster's business
   // — enough to prove the lights are on — and the button reveals the rest in
   // place rather than sending anyone to /past/, which stays unlinked.
+  // On a wide screen the tiles run more than three to a row, so the strip
+  // shows one full row instead: as many as the grid has columns, never fewer
+  // than three.
   const PAST_SHOWN = 3;
   let pastOpen = false;
 
+  function pastShown() {
+    const tracks = getComputedStyle(pastList).gridTemplateColumns.split(' ').length;
+    return Math.max(PAST_SHOWN, tracks || 0);
+  }
+
   function showPast(total) {
     const tiles = [...pastList.children];
-    const limit = pastOpen ? tiles.length : PAST_SHOWN;
+    const shown = pastShown();
+    const limit = pastOpen ? tiles.length : shown;
     tiles.forEach((el, i) => { el.hidden = i >= limit; });
-    const rest = total - PAST_SHOWN;
+    const rest = total - shown;
     pastMore.hidden = rest <= 0;
     pastMore.textContent = pastOpen ? 'SHOW FEWER' : `SHOW ${rest} MORE`;
     pastMore.setAttribute('aria-expanded', String(pastOpen));
   }
+
+  // A hidden list has no columns to count, so the first pass can come out at
+  // three; the observer fires once the list is laid out, and on every resize.
+  let pastCols = 0;
+  new ResizeObserver(() => {
+    const n = pastShown();
+    if (n !== pastCols) { pastCols = n; showPast(pastList.children.length); }
+  }).observe(pastList);
 
   pastMore.addEventListener('click', () => {
     pastOpen = !pastOpen;

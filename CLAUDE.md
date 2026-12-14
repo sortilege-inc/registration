@@ -326,7 +326,7 @@ never played, so it belongs in no record of nights that did) — sorted newest f
 the archive drift until a table showed in both or neither.
 
 The roster ends with a **PAST EVENTS** strip: the same list, filtered by the same chips as
-everything above it, capped at `PAST_SHOWN = 3` with a button revealing the rest in place.
+everything above it, capped at `PAST_SHOWN = 3` (on a wide screen, one full row of the grid instead — `pastShown()`, owner 2026-12-14) with a button revealing the rest in place.
 The cap is because a record grows without limit and this page is a shopfront first; three
 is enough to show the lights are on. **The button does not link `/past/`** — that page
 stays unlinked (below), so the rest opens here.
