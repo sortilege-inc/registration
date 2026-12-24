@@ -1340,8 +1340,10 @@ function showPast() {
 function showCancelled() {
   document.getElementById('cancelled-event').textContent = event.title || eventKey;
   fillMeta(document.getElementById('cancelled-meta'), event);
+  // A dash rather than "will not run on", for the reason given at showPast():
+  // `when` is a date on a one-shot and a span or a cadence on a campaign.
   document.getElementById('cancelled-lede').textContent = event.when
-    ? `This one was called off and will not run on ${event.when}. I run these often — here is what is open now.`
+    ? `This one was called off and will not run — ${event.when}. I run these often — here is what is open now.`
     : 'This one was called off and will not run. I run these often — here is what is open now.';
   document.getElementById('cancelled-browse').href = src ? `?src=${encodeURIComponent(src)}` : '?';
   document.getElementById('cancelled').hidden = false;

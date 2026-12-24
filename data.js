@@ -241,6 +241,44 @@ window.EVENTS = {
     questions: [],
   },
 
+  // Booked off the ballot at vote.sortilege.online, where it was stamped
+  // "Full / Booked" on 2026-12-13 and taken off the ballot on 2026-12-18. It
+  // is listed here so the roster shows what is actually being played, not only
+  // what has a seat free. Schedule and venue come from the session record in
+  // ~/Sortilege/Utilities/session-history: bi-weekly Thursdays from
+  // 2027-01-07, 18:00 for 180 minutes, online, through Wyldwolf Games.
+  //
+  // No `starts`/`repeat`, like every other Wyldwolf table here: the month view
+  // and `scripts/discord-events.mjs` both key off `starts`, and neither the
+  // calendar nor our Discord is where this one is run from. The dates are on
+  // the session record if it should ever appear there.
+  //
+  // No `art`: the ballot used a signed Todd Lockwood piece from the Ptolus
+  // book, and this repo does not carry publisher art without a licence that
+  // covers it. The tile falls back to the house line art until there is
+  // something licence-clean to put here.
+  'ptolus': {
+    title: 'Ptolus: Heirs Apparent',
+    run: 'not-started',
+    shape: 'multi-session',
+    place: 'online',
+    system: 'Daggerheart',
+    // The ballot pitch's opening paragraph, his own wording.
+    pitch: 'Ptolus is a magnificent city at the edge of a dying empire. Noble houses, criminal syndicates, and chaotic cults enjoy freedoms far from the City Guard’s watch, while the catacombs beneath the streets hold secrets dating back to ancient wars against necromancy. Delving can pay handsomely, but it usually ends in disaster. The real money lies in the noble houses and their proxy wars, or in scavenging gear from adventurers who weren’t so lucky. Then, an eleventh house declares itself, and everything changes.',
+    status: 'Full',
+    // Booked before it was ever listed here, so there is no seat to offer and
+    // no count to keep: `seats` stays null and this stands in for it.
+    full: true,
+    when: 'Bi-weekly Thursdays from 7 January',
+    hours: '6:00–9:00 PM (Winnipeg)',
+    length: '3 hours',
+    where: 'Online',
+    bookedBy: 'Wyldwolf Games',
+    bookedByUrl: 'https://wyldwolfgames.com/choose-your-location/',
+    seats: null,
+    questions: [],
+  },
+
   'portents-and-fortunes': {
     title: 'Portents & Fortunes',
     run: 'ongoing',
@@ -813,7 +851,7 @@ window.EVENTS = {
 window.EVENT_ORDER = [
   'dammerung', 'city-is-a-knife', 'love-bites-afternoon', 'love-bites-evening', 'narrow-door',
   'root-hacksaw-dell', 'l5r-kyotei-castle', 'arkham-big-easy', 'motherload', 'terra-antarctica',
-  'sjorseidr', 'winter-city', 'troika-well',
+  'sjorseidr', 'ptolus', 'winter-city', 'troika-well',
   'gibbous-moon', 'caul', 'kill-fee', 'portents-and-fortunes',
   'hogmen', 'stranger-and-stranger', 'blood-cotillion',
   'tcc-hogmen', 'tcc-speed-run', 'tcc-glory', 'tcc-one-with-the-earth',
