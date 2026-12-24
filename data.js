@@ -84,7 +84,7 @@ window.EVENTS = {
 
   'winter-city': {
     title: 'Journey to the Winter City',
-    run: 'not-started',
+    run: 'ongoing',
     shape: 'multi-session',
     // How long the whole run is, shown as a tag on the tile.
     // A one-shot derives 'Once' and needs no field.
@@ -93,16 +93,22 @@ window.EVENTS = {
     system: 'City of Winter',
     art: 'assets/art/game-winter-city.jpg',
     pitch: 'A story-driven exploration game where characters navigate the difficult journey to a new home while deciding which traditions to carry forward from their abandoned homeland.',
-    status: 'Full',
-    // No seats left. The listing still counts them, so this stands in for a
-    // count rather than overriding one; `seats` stays null. It keeps the
-    // StartPlaying handoff — `takesNothing()` wants no booking route at all,
-    // and this has one — with the copy changed to stop promising a seat.
-    full: true,
-    when: 'Bi-weekly Sundays from 11 October',
+    status: 'Finished',
+    // It has run. `starts` is session ONE of a repeating table, which isPast()
+    // deliberately never retires on its own, so `past` is the hand switch.
+    // `full` comes off with it: the campaign is not full, it is over, and the
+    // tile should not still read FULL.
+    past: true,
+    // Last sitting, from the session record in
+    // ~/Sortilege/Utilities/session-history — seven sessions, 11 October to
+    // 20 December. Sorts the archive by when a run ended rather than began.
+    ended: '2026-12-20',
+    when: 'October \u2013 December 2026',
     hours: '2:00–5:00 PM (Winnipeg)',
     length: '3 hours',
-    sessions: '3–6',
+    // What it actually ran to, now that it has. The listing's 3–6 was an
+    // estimate and there is nothing left for it to estimate.
+    sessions: '7',
     where: 'Online',
     // Voice channel for the Discord scheduled event: Refuge.
     discordChannel: '1547440730161807422',
@@ -217,13 +223,20 @@ window.EVENTS = {
     // page. The GM notes read the title three more ways; those are marked GM
     // only there and stay off a page anyone can open.
     pitch: 'Street-level edgerunners in Night City, where the corps own the centre and the sky — and even a cancelled job has a price.',
-    status: 'Full',
-    when: 'Bi-weekly, Thursdays',
-    sessions: '3–5',
+    status: 'Finished',
+    // It has run. No `starts`, so nothing retires it on its own — `past` is
+    // the hand switch. `full` comes off with it: the campaign is not full, it
+    // is over, and the tile should not still read FULL.
+    past: true,
+    // Last sitting, from the session record in
+    // ~/Sortilege/Utilities/session-history — six sessions, 29 October to
+    // 17 December.
+    ended: '2026-12-17',
+    when: 'October \u2013 December 2026',
+    sessions: '6',
     where: 'Online',
     bookedBy: 'Wyldwolf Games',
     bookedByUrl: 'https://wyldwolfgames.com/choose-your-location/',
-    full: true,
     seats: null,
     questions: [],
   },
@@ -238,11 +251,19 @@ window.EVENTS = {
     art: 'assets/art/game-portents.svg',
     fit: 'contain',
     pitch: 'A Dragon Clan monk was born under a prophecy that the volcano would not wake again in his lifetime; the mountain has been silent since that night, and it is beginning to stir.',
-    status: 'Full',
-    when: 'Weekly, Wednesdays',
+    status: 'Finished',
+    // It has run. No `starts`, so nothing retires it on its own — `past` is
+    // the hand switch. `full` comes off with it: the campaign is not full, it
+    // is over, and the tile should not still read FULL.
+    past: true,
+    // Twenty sittings on the record in ~/Sortilege/Utilities/session-history,
+    // 5 August to 30 December. The last of those is still to be played — the
+    // owner retired the table on 2026-12-24, which is what `past` is for: the
+    // run is complete and there is no seat left to offer anyone scanning it.
+    ended: '2026-12-30',
+    when: 'August \u2013 December 2026',
     where: 'Online',
     bookedBy: 'StartPlaying.games',
-    full: true,
     seats: null,
     questions: [],
   },
@@ -638,6 +659,11 @@ window.EVENTS = {
   // stays null. Times are Winnipeg wall-clock, which from 2026-11-01 is
   // permanently UTC-5; `shared.js` pins that, so no conversion is needed here.
   //
+  // The one place the listing is NOT followed: the two Monday campaigns both
+  // show 28 December as their first session, and they alternate fortnights
+  // rather than clashing. Which week each begins is still open, so both are
+  // left undated here (owner, 2026-12-24). The three one-shots are dated.
+  //
   // Art for all four is the cover from our own StartPlaying listing for that
   // game, downloaded 2026-12-24 and only re-encoded. It is the cover the game
   // is already being sold under, which is why it carries no `artCredit`.
@@ -657,18 +683,20 @@ window.EVENTS = {
     art: 'assets/art/event-dammerung.jpg',
     pitch: 'It is a time of excess and penury, a time of extremes, a time of explorations of the circumference of the spirit. You and your fellow investigators stumble onto secrets that have been kept guarded since time immemorial, but now multiple parties have found the trail and their curiosities know no bounds (nor, it would seem, wisdom). It is into this race you must thrust yourselves, to stop or expedite their efforts.',
     status: 'Campaign · 18+',
-    when: 'Bi-weekly Mondays from 28 December',
+    when: 'Bi-weekly Mondays, from January',
     hours: '5:00–9:00 PM (Winnipeg)',
     length: '3–4 hours',
     sessions: '5–18',
     where: 'Online',
     price: { amount: '35 USD', per: 'session' },
-    // First session; `repeat` makes the .ics cover the whole campaign and keeps
-    // isPast() from retiring it once session one has been played.
-    starts: '2026-12-28T17:00',
-    ends: '2026-12-28T21:00',
-    zone: 'America/Winnipeg',
-    repeat: 'FREQ=WEEKLY;INTERVAL=2',
+    // No `starts` on purpose. The two Monday campaigns alternate fortnights
+    // and the first sitting of each is still to be fixed (owner, 2026-12-24),
+    // so there is no date to put here — the listing's own 28 December is the
+    // slot, not the start. Without `starts` the month view simply does not
+    // draw it, which is right: a date nobody has agreed should not be printed
+    // on a calendar. `scripts/discord-events.mjs` skips undated events too.
+    // Add `starts`, `ends`, `zone` and `repeat: 'FREQ=WEEKLY;INTERVAL=2'` once
+    // the first Monday is settled.
     startplaying: 'https://startplaying.games/adventure/cmy0vq8nq013cid08qxr3mz1g',
     payment: null,
     seats: null,
@@ -688,16 +716,15 @@ window.EVENTS = {
     // that asked for the conversion — that is history, not a hook.
     pitch: 'A fully re-skinned Daggerheart, fitted to the aesthetics and themes of Cyberpunk’s Night City. There is no need to have prior experience in Daggerheart or Cyberpunk, although a little is always welcome — I’ll be providing all the relevant material for us. The inciting incident will draw your characters together as a crew, even if you were not previously working together.',
     status: 'Campaign · 18+',
-    when: 'Bi-weekly Mondays from 28 December',
+    when: 'Bi-weekly Mondays, from January',
     hours: '5:00–9:00 PM (Winnipeg)',
     length: '3–4 hours',
     sessions: '5–12',
     where: 'Online',
     price: { amount: '35 USD', per: 'session' },
-    starts: '2026-12-28T17:00',
-    ends: '2026-12-28T21:00',
-    zone: 'America/Winnipeg',
-    repeat: 'FREQ=WEEKLY;INTERVAL=2',
+    // Undated for now, for the reason written out at `dammerung` above: this
+    // one takes the Mondays the other does not, and which week each starts on
+    // is still open.
     startplaying: 'https://startplaying.games/adventure/cmy0xflhl00ecjh088k3jrk8i',
     payment: null,
     seats: null,
