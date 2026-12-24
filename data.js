@@ -260,6 +260,8 @@ window.EVENTS = {
     title: 'Ptolus: Heirs Apparent',
     run: 'not-started',
     shape: 'multi-session',
+    // How long the whole run is, shown as a tag on the tile.
+    duration: 'Long',
     place: 'online',
     system: 'Daggerheart',
     art: 'assets/art/event-ptolus.jpg',

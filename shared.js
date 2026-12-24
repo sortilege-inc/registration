@@ -146,11 +146,14 @@ const PLACE_TOKEN = { winnipeg: 'WPG', minneapolis: 'MPLS' };
  * convention, and the convention is the thing a reader recognises.
  *
  * Keyed rather than derived because these are abbreviations, not truncations:
- * only a name with an entry here gets a token, so a `bookedBy` that is a
- * storefront rather than a place (Wyldwolf Games, startplaying.games) stays off
- * the art until somebody decides what it should read as.
+ * only a name with an entry here gets a token, so a `bookedBy` with no entry
+ * (startplaying.games, say) stays off the art until somebody decides what it
+ * should read as. Wyldwolf is a storefront rather than a place and was held
+ * back on that reasoning until the owner called it in (2026-12-24): it is who
+ * runs the table, which is the fact a reader wants, and it is the same fact on
+ * every Wyldwolf tile here, played or still to play.
  */
-const VENUE_TOKEN = { 'Twin Cities Con': 'TC CON' };
+const VENUE_TOKEN = { 'Twin Cities Con': 'TC CON', 'Wyldwolf Games': 'WYLDWOLF' };
 
 /**
  * One tarot tile. `src` is the printed-QR attribution to carry through, if any.
