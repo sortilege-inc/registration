@@ -1320,8 +1320,12 @@ function initWizard() {
 function showPast() {
   document.getElementById('past-event').textContent = event.title || eventKey;
   fillMeta(document.getElementById('past-meta'), event);
+  // A dash rather than "played on", for the same reason showClosed() uses one:
+  // `when` is a date on a one-shot ("Thursday 8 October") and a span or a
+  // cadence on a campaign ("August – December 2026"), and "played on August –
+  // December 2026" is not a sentence.
   document.getElementById('past-lede').textContent = event.when
-    ? `This one played on ${event.when}. I run these often — here is what is open now.`
+    ? `This one ran — ${event.when}. I run these often — here is what is open now.`
     : 'This one has finished. I run these often — here is what is open now.';
   document.getElementById('past-browse').href = src ? `?src=${encodeURIComponent(src)}` : '?';
   document.getElementById('past').hidden = false;
