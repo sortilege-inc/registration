@@ -631,11 +631,160 @@ window.EVENTS = {
     questions: [],
   },
 
+  // ---- 2027 season, online, sold on StartPlaying ---------------------------
+  // Announced 2026-12-24. Every field below was read off the listing's own
+  // JSON-LD and page data the same day — dates, times, zone, session counts,
+  // seat caps and price — so the listing is the source of truth and `seats`
+  // stays null. Times are Winnipeg wall-clock, which from 2026-11-01 is
+  // permanently UTC-5; `shared.js` pins that, so no conversion is needed here.
+  //
+  // Art for all four is the cover from our own StartPlaying listing for that
+  // game, downloaded 2026-12-24 and only re-encoded. It is the cover the game
+  // is already being sold under, which is why it carries no `artCredit`.
+  //
+  // TODO(jordan): none of these has a `discordChannel`, so
+  // `scripts/discord-events.mjs` skips them with "online game with no
+  // `discordChannel`". Run `--channels` and fill the voice-channel ids in.
+
+  'dammerung': {
+    title: 'Dämmerung',
+    run: 'not-started',
+    shape: 'multi-session',
+    // 5–18 sessions on the listing.
+    duration: 'Long',
+    place: 'online',
+    system: 'Call of Cthulhu 7th Edition',
+    art: 'assets/art/event-dammerung.jpg',
+    pitch: 'It is a time of excess and penury, a time of extremes, a time of explorations of the circumference of the spirit. You and your fellow investigators stumble onto secrets that have been kept guarded since time immemorial, but now multiple parties have found the trail and their curiosities know no bounds (nor, it would seem, wisdom). It is into this race you must thrust yourselves, to stop or expedite their efforts.',
+    status: 'Campaign · 18+',
+    when: 'Bi-weekly Mondays from 28 December',
+    hours: '5:00–9:00 PM (Winnipeg)',
+    length: '3–4 hours',
+    sessions: '5–18',
+    where: 'Online',
+    price: { amount: '35 USD', per: 'session' },
+    // First session; `repeat` makes the .ics cover the whole campaign and keeps
+    // isPast() from retiring it once session one has been played.
+    starts: '2026-12-28T17:00',
+    ends: '2026-12-28T21:00',
+    zone: 'America/Winnipeg',
+    repeat: 'FREQ=WEEKLY;INTERVAL=2',
+    startplaying: 'https://startplaying.games/adventure/cmy0vq8nq013cid08qxr3mz1g',
+    payment: null,
+    seats: null,
+    questions: [],
+  },
+
+  'city-is-a-knife': {
+    title: 'This City is a Knife',
+    run: 'not-started',
+    shape: 'multi-session',
+    // 5–12 sessions on the listing.
+    duration: 'Medium',
+    place: 'online',
+    system: 'Daggerheart',
+    art: 'assets/art/event-city-is-a-knife.jpg',
+    // The listing's own wording, less the paragraph about the earlier group
+    // that asked for the conversion — that is history, not a hook.
+    pitch: 'A fully re-skinned Daggerheart, fitted to the aesthetics and themes of Cyberpunk’s Night City. There is no need to have prior experience in Daggerheart or Cyberpunk, although a little is always welcome — I’ll be providing all the relevant material for us. The inciting incident will draw your characters together as a crew, even if you were not previously working together.',
+    status: 'Campaign · 18+',
+    when: 'Bi-weekly Mondays from 28 December',
+    hours: '5:00–9:00 PM (Winnipeg)',
+    length: '3–4 hours',
+    sessions: '5–12',
+    where: 'Online',
+    price: { amount: '35 USD', per: 'session' },
+    starts: '2026-12-28T17:00',
+    ends: '2026-12-28T21:00',
+    zone: 'America/Winnipeg',
+    repeat: 'FREQ=WEEKLY;INTERVAL=2',
+    startplaying: 'https://startplaying.games/adventure/cmy0xflhl00ecjh088k3jrk8i',
+    payment: null,
+    seats: null,
+    questions: [],
+  },
+
+  // Two sittings of the same free one-shot on 1 January. Whichever fills first
+  // runs and the other is called off, so they are two entries rather than one:
+  // each has its own listing, its own hours and its own QR, and the one that
+  // does not go ahead gets `cancelled: true` rather than being deleted.
+  'love-bites-afternoon': {
+    title: 'Love Bites — Afternoon',
+    run: 'not-started',
+    shape: 'one-shot',
+    place: 'online',
+    system: 'Vampire: The Masquerade 5th Edition',
+    art: 'assets/art/event-love-bites.jpg',
+    pitch: 'On the last night of the year, the Prince summons you to her penthouse, where she entrusts you with escorting her grandchilde to a New Year’s Eve party in the Nosferatu warrens. Her only requirement is that you return him to her before dawn without a scratch on his precious head. What could possibly go wrong? Two sittings are on offer for 1 January, afternoon and evening. Whichever fills first runs, and the other is called off.',
+    status: 'One-shot · 18+ · One of two sittings',
+    when: 'Friday 1 January',
+    hours: '1:00–6:00 PM (Winnipeg)',
+    length: '3–5 hours',
+    where: 'Online',
+    // Booked on StartPlaying at zero, so the listing still seats it. `free`
+    // only changes what the tile and the Cost row read: `startplaying` is
+    // checked first, so this never reaches the form or a payment screen.
+    free: true,
+    starts: '2027-01-01T13:00',
+    ends: '2027-01-01T18:00',
+    zone: 'America/Winnipeg',
+    startplaying: 'https://startplaying.games/adventure/cmy1n6q450003i507ip5y1lsy',
+    payment: null,
+    seats: null,
+    questions: [],
+  },
+
+  'love-bites-evening': {
+    title: 'Love Bites — Evening',
+    run: 'not-started',
+    shape: 'one-shot',
+    place: 'online',
+    system: 'Vampire: The Masquerade 5th Edition',
+    art: 'assets/art/event-love-bites.jpg',
+    pitch: 'On the last night of the year, the Prince summons you to her penthouse, where she entrusts you with escorting her grandchilde to a New Year’s Eve party in the Nosferatu warrens. Her only requirement is that you return him to her before dawn without a scratch on his precious head. What could possibly go wrong? Two sittings are on offer for 1 January, afternoon and evening. Whichever fills first runs, and the other is called off.',
+    status: 'One-shot · 18+ · One of two sittings',
+    when: 'Friday 1 January',
+    hours: '7:00 PM–12:00 AM (Winnipeg)',
+    length: '3–5 hours',
+    where: 'Online',
+    free: true,
+    starts: '2027-01-01T19:00',
+    ends: '2027-01-02T00:00',
+    zone: 'America/Winnipeg',
+    startplaying: 'https://startplaying.games/adventure/cmy1n7uld000ei50720o8ex1s',
+    payment: null,
+    seats: null,
+    questions: [],
+  },
+
+  'narrow-door': {
+    title: 'Time Becomes a Narrow Door',
+    run: 'not-started',
+    shape: 'one-shot',
+    place: 'online',
+    system: 'Dune: Adventures in the Imperium',
+    art: 'assets/art/event-narrow-door.jpg',
+    pitch: 'A one-shot set in the Dune universe but outside the canon of the novels: House Atreides has not been granted Arrakis, at least not yet, and House Harkonnen still holds it. The adventure runs in four acts and may be resolved with or without resorting to violence. Prior familiarity with Dune is welcome but not required.',
+    status: 'One-shot · 18+',
+    when: 'Friday 22 January',
+    hours: '8:00 PM–12:00 AM (Winnipeg)',
+    length: '3–4 hours',
+    where: 'Online',
+    price: { amount: '35 USD', per: 'session' },
+    starts: '2027-01-22T20:00',
+    ends: '2027-01-23T00:00',
+    zone: 'America/Winnipeg',
+    startplaying: 'https://startplaying.games/adventure/cmy0wah9600lel7084vi77z6w',
+    payment: null,
+    seats: null,
+    questions: [],
+  },
 };
 
 // Order of the chooser shown when no ?event= key is given. Keys not listed are
 // appended in the order they appear above.
 window.EVENT_ORDER = [
+  'dammerung', 'city-is-a-knife', 'love-bites-afternoon', 'love-bites-evening', 'narrow-door',
   'root-hacksaw-dell', 'l5r-kyotei-castle', 'arkham-big-easy', 'motherload', 'terra-antarctica',
   'sjorseidr', 'winter-city', 'troika-well',
   'gibbous-moon', 'caul', 'kill-fee', 'portents-and-fortunes',
