@@ -248,21 +248,21 @@ window.EVENTS = {
   // ~/Sortilege/Utilities/session-history: bi-weekly Thursdays from
   // 2027-01-07, 18:00 for 180 minutes, online, through Wyldwolf Games.
   //
-  // No `starts`/`repeat`, like every other Wyldwolf table here: the month view
-  // and `scripts/discord-events.mjs` both key off `starts`, and neither the
-  // calendar nor our Discord is where this one is run from. The dates are on
-  // the session record if it should ever appear there.
+  // Dated, unlike the other Wyldwolf tables here, so the month view carries
+  // it: the owner confirmed 7 January as the start on 2026-12-24. That also
+  // puts it in front of `scripts/discord-events.mjs`, which keys off `starts`
+  // — it will report it as an online game with no `discordChannel` until the
+  // TODO at the 2027 block is cleared, or it gets one of its own.
   //
-  // No `art`: the ballot used a signed Todd Lockwood piece from the Ptolus
-  // book, and this repo does not carry publisher art without a licence that
-  // covers it. The tile falls back to the house line art until there is
-  // something licence-clean to put here.
+  // Art is the ballot's own tile, a Todd Lockwood piece from the Ptolus book.
+  // Permitted for this use by the owner, 2026-12-24.
   'ptolus': {
     title: 'Ptolus: Heirs Apparent',
     run: 'not-started',
     shape: 'multi-session',
     place: 'online',
     system: 'Daggerheart',
+    art: 'assets/art/event-ptolus.jpg',
     // The ballot pitch's opening paragraph, his own wording.
     pitch: 'Ptolus is a magnificent city at the edge of a dying empire. Noble houses, criminal syndicates, and chaotic cults enjoy freedoms far from the City Guard’s watch, while the catacombs beneath the streets hold secrets dating back to ancient wars against necromancy. Delving can pay handsomely, but it usually ends in disaster. The real money lies in the noble houses and their proxy wars, or in scavenging gear from adventurers who weren’t so lucky. Then, an eleventh house declares itself, and everything changes.',
     status: 'Full',
@@ -273,6 +273,12 @@ window.EVENTS = {
     hours: '6:00–9:00 PM (Winnipeg)',
     length: '3 hours',
     where: 'Online',
+    // First session; `repeat` makes the month view draw the whole run and
+    // keeps isPast() from retiring it once session one has been played.
+    starts: '2027-01-07T18:00',
+    ends: '2027-01-07T21:00',
+    zone: 'America/Winnipeg',
+    repeat: 'FREQ=WEEKLY;INTERVAL=2',
     bookedBy: 'Wyldwolf Games',
     bookedByUrl: 'https://wyldwolfgames.com/choose-your-location/',
     seats: null,
